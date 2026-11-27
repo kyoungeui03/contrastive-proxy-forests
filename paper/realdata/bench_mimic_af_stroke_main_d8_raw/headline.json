@@ -1,0 +1,259 @@
+{
+  "spec": {
+    "bundle": "mimic_af",
+    "x_variant": "main",
+    "x_cols": [
+      "age",
+      "sex",
+      "race_white",
+      "hypertension",
+      "diabetes",
+      "heart_failure",
+      "prior_stroke",
+      "vascular",
+      "renal",
+      "liver",
+      "prior_bleeding",
+      "alcohol",
+      "prior_mi",
+      "prior_med_count_log",
+      "prior_visit_count_log",
+      "visit_emergency",
+      "creatinine_baseline",
+      "creatinine_baseline_measured",
+      "hemoglobin_baseline",
+      "hemoglobin_baseline_measured"
+    ],
+    "horizon": 243.0,
+    "max_n": null,
+    "d": 8,
+    "seed": 20261024,
+    "engine_profile": "depth",
+    "base_epochs": 20,
+    "rows_sha1": "e6275b327cd023873f99b580950545a8f5042940",
+    "inputs": "raw",
+    "endpoint": "stroke"
+  },
+  "benchmark": {
+    "source": "Aguilar & Hart 2005 (Cochrane, PMID 16034869): ischemic stroke OR 0.34 (95% CI 0.23-0.52)",
+    "horizon": 243.0,
+    "assumption": "OR read as a proportional hazard ratio; S1 = S0^theta applied to the cohort's Kaplan-Meier curve",
+    "expected": "benefit (tau > 0)",
+    "cohort_km": {
+      "S0_at_h": 0.9838136705279452,
+      "point": {
+        "survival.probability": 0.010653315206598624,
+        "RMST": 1.589141965632832
+      },
+      "range": {
+        "survival.probability": [
+          0.0077364771422276934,
+          0.012440049764689043
+        ],
+        "RMST": [
+          1.1544997124256597,
+          1.855215959658909
+        ]
+      }
+    },
+    "untreated_km": {
+      "S0_at_h": 0.9815744075450822,
+      "point": {
+        "survival.probability": 0.012122405652164603,
+        "RMST": 1.8081865266288242
+      },
+      "range": {
+        "survival.probability": [
+          0.00880152487396757,
+          0.014157312201555916
+        ],
+        "RMST": [
+          1.3134517068670177,
+          2.111114809506032
+        ]
+      }
+    },
+    "survival.probability": [
+      0.0077364771422276934,
+      0.012440049764689043
+    ],
+    "RMST": [
+      1.1544997124256597,
+      1.855215959658909
+    ]
+  },
+  "results": [
+    {
+      "arm": "cpf_cca",
+      "target": "RMST",
+      "horizon": 243.0,
+      "ate": 1.8379409610198678,
+      "n": 7336,
+      "att": 1.827012313600614,
+      "sd_tau": 1.5326364175405451,
+      "B": 250,
+      "ci_percentile": [
+        -0.004990775319653682,
+        2.854021529078503
+      ],
+      "ci_bca": [
+        -0.004990775319653682,
+        2.854021529078503
+      ],
+      "p_percentile": 0.06374501992031872,
+      "prediction_mode": "oof",
+      "bootstrap": "dirichlet",
+      "usage": "proximal",
+      "rep_kind": "cca",
+      "groups": {},
+      "sigma_min": 0.011155528355108881
+    },
+    {
+      "arm": "nccsf",
+      "target": "RMST",
+      "horizon": 243.0,
+      "ate": 2.0156978137667387,
+      "n": 7336,
+      "att": 2.039691321685224,
+      "sd_tau": 2.197532882259028,
+      "B": 250,
+      "ci_percentile": [
+        0.1036517029597008,
+        3.311500291068858
+      ],
+      "ci_bca": [
+        0.1036517029597008,
+        3.311500291068858
+      ],
+      "p_percentile": 0.04780876494023904,
+      "prediction_mode": "oof",
+      "bootstrap": "dirichlet",
+      "usage": "proximal",
+      "rep_kind": "pca",
+      "groups": {},
+      "sigma_min": 0.006966445783219617
+    },
+    {
+      "arm": "csf_x",
+      "target": "RMST",
+      "horizon": 243.0,
+      "ate": 0.6239830323271851,
+      "n": 7336,
+      "att": 0.7788409977740738,
+      "sd_tau": 1.5727110394677488,
+      "B": 250,
+      "ci_percentile": [
+        -0.5301530901856667,
+        1.9354476278285222
+      ],
+      "ci_bca": [
+        -0.651799950671858,
+        1.8877863712938632
+      ],
+      "p_percentile": 0.3346613545816733,
+      "prediction_mode": "production",
+      "bootstrap": "iid",
+      "usage": "none",
+      "rep_kind": "none",
+      "groups": {}
+    },
+    {
+      "arm": "cpf_cca",
+      "target": "survival.probability",
+      "horizon": 243.0,
+      "ate": 0.013465553672807797,
+      "n": 7336,
+      "att": 0.013577172493614512,
+      "sd_tau": 0.00718128221717329,
+      "B": 250,
+      "ci_percentile": [
+        0.0033355847715807454,
+        0.018561239981584557
+      ],
+      "ci_bca": [
+        0.0033355847715807454,
+        0.018561239981584557
+      ],
+      "p_percentile": 0.01593625498007968,
+      "risk0_km": 0.018425592454917816,
+      "rr": 0.26919290623874503,
+      "e_value_point": 6.8904956890220355,
+      "e_value_ci": 1.7405718980177949,
+      "prediction_mode": "oof",
+      "bootstrap": "dirichlet",
+      "usage": "proximal",
+      "rep_kind": "cca",
+      "groups": {},
+      "sigma_min": 0.011155528355108881
+    },
+    {
+      "arm": "nccsf",
+      "target": "survival.probability",
+      "horizon": 243.0,
+      "ate": 0.012530475165298979,
+      "n": 7336,
+      "att": 0.01257493371247687,
+      "sd_tau": 0.008875917143724984,
+      "B": 250,
+      "ci_percentile": [
+        0.004111914734229126,
+        0.019811103542569666
+      ],
+      "ci_bca": [
+        0.005537294483434928,
+        0.021319167116491823
+      ],
+      "p_percentile": 0.00796812749003984,
+      "risk0_km": 0.018425592454917816,
+      "rr": 0.3199418039904287,
+      "e_value_point": 5.703088462103766,
+      "e_value_ci": 1.895380875259955,
+      "prediction_mode": "oof",
+      "bootstrap": "dirichlet",
+      "usage": "proximal",
+      "rep_kind": "pca",
+      "groups": {},
+      "sigma_min": 0.006966445783219617
+    },
+    {
+      "arm": "csf_x",
+      "target": "survival.probability",
+      "horizon": 243.0,
+      "ate": 0.004239683802794287,
+      "n": 7336,
+      "att": 0.005112949522856938,
+      "sd_tau": 0.011156002724550083,
+      "B": 250,
+      "ci_percentile": [
+        -0.004121503839312818,
+        0.012004777178087933
+      ],
+      "ci_bca": [
+        -0.004192629936377099,
+        0.011972912131677699
+      ],
+      "p_percentile": 0.3187250996015936,
+      "risk0_km": 0.018425592454917816,
+      "rr": 0.7699024433994409,
+      "e_value_point": 1.921912138376731,
+      "e_value_ci": 1.0,
+      "prediction_mode": "production",
+      "bootstrap": "iid",
+      "usage": "none",
+      "rep_kind": "none",
+      "groups": {}
+    },
+    {
+      "arm": "naive_km",
+      "target": "survival.probability",
+      "horizon": 243.0,
+      "ate": 0.005698955778043691,
+      "se": 0.0039980904770306235,
+      "ci_percentile": [
+        -0.0021371576256791584,
+        0.01353506918176654
+      ],
+      "ci_kind": "greenwood"
+    }
+  ]
+}

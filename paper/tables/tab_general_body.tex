@@ -1,0 +1,19 @@
+\begin{tabular}{@{}ll rrr rrr rrr rrr@{}}
+\toprule
+&& \multicolumn{6}{c}{Continuous outcome} & \multicolumn{6}{c}{Binary outcome}\\
+\cmidrule(lr){3-8}\cmidrule(l){9-14}
+&& \multicolumn{3}{c}{Group A} & \multicolumn{3}{c}{Group B} & \multicolumn{3}{c}{Group A} & \multicolumn{3}{c}{Group B}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}\cmidrule(l){12-14}
+Estimator & Proxies & RMSE & MAE & \Bias & RMSE & MAE & \Bias & RMSE & MAE & \Bias & RMSE & MAE & \Bias\\
+\midrule
+NC-CF & true $U$ & .0781 & .0633 & .0339 & .0963 & .0760 & .0355 & .0402 & .0325 & .0140 & .0429 & .0347 & .0153\\
+ & CPF proxies & \textbf{.1716} & \textbf{.1594} & \textbf{.1536} & \textbf{.1887} & \textbf{.1638} & \textbf{.1361} & \textbf{.0503} & \textbf{.0433} & \textbf{.0282} & \textbf{.0521} & \textbf{.0441} & \textbf{.0260}\\
+ & PCA proxies & .2252 & .2154 & .2127 & .1952 & .1698 & .1424 & .0571 & .0500 & .0365 & .0526 & .0447 & .0267\\
+ & no proxies ($X$ only) & .5720 & .5607 & .5602 & .6096 & .5844 & .5753 & .1155 & .1072 & .1016 & .1182 & .1087 & .1029\\
+\midrule
+Causal forest & $X$ + PCA proxies as covariates & .2389 & .2288 & .2267 & .2127 & .1843 & .1568 & .0611 & .0539 & .0408 & .0562 & .0480 & .0298\\
+ & $X$ only & .5714 & .5592 & .5585 & .6098 & .5846 & .5754 & .1156 & .1071 & .1014 & .1182 & .1085 & .1026\\
+\midrule
+\multicolumn{2}{@{}l}{$\Delta$ CPF vs PCA, NC-CF (\%)} & $-23.8$ & $-26.0$ & $-27.8$ & $-3.3$ & $-3.5$ & $-4.4$ & $-11.8$ & $-13.4$ & $-22.6$ & $-1.0$ & $-1.3$ & $-2.8$\\
+\bottomrule
+\end{tabular}

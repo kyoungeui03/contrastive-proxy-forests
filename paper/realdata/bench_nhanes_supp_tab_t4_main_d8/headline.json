@@ -1,0 +1,117 @@
+{
+  "spec": {
+    "bundle": "nhanes_supp_tab",
+    "x_variant": "main",
+    "x_cols": [
+      "age",
+      "male",
+      "race_mexam",
+      "race_othhisp",
+      "race_nhblack",
+      "race_othrace",
+      "educ",
+      "educ_missing",
+      "pir",
+      "pir_missing",
+      "bmi",
+      "bmi_missing",
+      "smk_former",
+      "smk_current",
+      "diabetes",
+      "hypertension",
+      "cvd",
+      "cancer",
+      "cycle_d"
+    ],
+    "horizon": 120.0,
+    "max_n": null,
+    "d": 8,
+    "seed": 20261024,
+    "engine_profile": "depth",
+    "base_epochs": 20,
+    "rows_sha1": "23fa2d51ea2e74828e7b7da8de68c6a771470ac1",
+    "tab_version": {
+      "version": "t4",
+      "z_cols": [
+        "chol_checked",
+        "routine_care",
+        "hc_visits",
+        "hosp_1y"
+      ],
+      "w_cols": [
+        "srh",
+        "health_worse",
+        "walk_equipment",
+        "any_limitation",
+        "mobility_difficulty",
+        "arthritis",
+        "copd"
+      ],
+      "rationale": "every candidate on its side"
+    }
+  },
+  "benchmark": {
+    "source": "RCTs of common supplements on mortality are null or near-null: multivitamin PHS II (Gaziano, JAMA 2012; cancer mortality HR 0.88, 0.77-1.01; total mortality not significantly reduced), vitamin D / omega-3 VITAL (to verify)",
+    "expected": "null (tau ~ 0)"
+  },
+  "results": [
+    {
+      "arm": "nccsf_tabular",
+      "target": "RMST",
+      "horizon": 120.0,
+      "ate": 0.5370014550245698,
+      "n": 4921,
+      "att": 0.6775169207660969,
+      "sd_tau": 1.5820297862430377,
+      "B": 250,
+      "ci_percentile": [
+        -0.6656173856401383,
+        1.7756349944409298
+      ],
+      "ci_bca": [
+        -0.7996028582947076,
+        1.7462136718887022
+      ],
+      "p_percentile": 0.3346613545816733,
+      "prediction_mode": "oof",
+      "bootstrap": "dirichlet",
+      "usage": "proximal",
+      "rep_kind": "tabular",
+      "groups": {}
+    },
+    {
+      "arm": "nccsf_tabular",
+      "target": "survival.probability",
+      "horizon": 120.0,
+      "ate": 0.0056287799330465415,
+      "n": 4921,
+      "att": 0.00776200045419488,
+      "sd_tau": 0.02233368491868353,
+      "B": 250,
+      "ci_percentile": [
+        -0.011125125025784274,
+        0.024095886495982224
+      ],
+      "ci_bca": [
+        -0.012763922104755174,
+        0.023671857162896475
+      ],
+      "p_percentile": 0.50199203187251,
+      "risk0_km": 0.2072936660268716,
+      "rr": 0.9728463486563218,
+      "e_value_point": 1.1972945694035777,
+      "e_value_ci": 1.0,
+      "prediction_mode": "oof",
+      "bootstrap": "dirichlet",
+      "usage": "proximal",
+      "rep_kind": "tabular",
+      "groups": {}
+    },
+    {
+      "arm": "naive_km",
+      "target": "survival.probability",
+      "horizon": 120.0,
+      "ate": -0.022526566613240706
+    }
+  ]
+}

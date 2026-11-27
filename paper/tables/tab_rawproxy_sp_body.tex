@@ -1,0 +1,12 @@
+\begin{tabular}{@{}ll rrr rrr@{}}
+\toprule
+& & \multicolumn{3}{c}{S8 (style $\times8$)} & \multicolumn{3}{c}{D (no style)}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Estimator & Proxies & RMSE & \Bias & $\Delta$ (\%) & RMSE & \Bias & $\Delta$ (\%)\\
+\midrule
+NC-CSF & \textbf{CPF} (8 + 8) & \textbf{.0648} & .0268 & -- & \textbf{.0587} & .0214 & --\\
+ & PCA (8 + 8) & .0782 & .0407 & $+20.7$ & .0585 & .0199 & $-0.2$\ns\\
+ & Raw, uncompressed & .2702 & .1868 & $+317.1$ & .2579 & .1562 & $+339.5$\\
+ & True $U$ & .0485 & .0161 & $-25.2$ & .0480 & .0142 & $-18.1$\\
+\bottomrule
+\end{tabular}

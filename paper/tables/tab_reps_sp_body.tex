@@ -1,0 +1,15 @@
+\begin{tabular}{@{}l rrrr rrrr@{}}
+\toprule
+& \multicolumn{4}{c}{Group A (style)} & \multicolumn{4}{c}{Group B}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Proxies & RMSE & MAE & \Bias & $\Delta$RMSE & RMSE & MAE & \Bias & $\Delta$RMSE\\
+\midrule
+CPF (ours) & \textbf{.0703} & \textbf{.0566} & \textbf{.0332} & -- & \textbf{.0664} & \textbf{.0520} & \textbf{.0278} & --\\
+\midrule
+NC-CSF (PCA) & .0803 & .0652 & .0432 & $+14.3$ & .0679 & .0532 & .0287 & $+2.3$\\
+PLS & .0779 & .0629 & .0408 & $+10.8$ & .0667 & .0522 & .0274 & $+0.5$\ns\\
+Deep CCA & .0776 & .0631 & .0413 & $+10.4$ & .0682 & .0534 & .0296 & $+2.7$\\
+Embedding, uncompressed & .0955 & .0799 & .0580 & $+35.9$ & .0721 & .0580 & .0298 & $+8.5$\\
+GRF, all features & .0946 & .0811 & .0484 & $+34.6$ & .0859 & .0724 & .0368 & $+29.4$\\
+\bottomrule
+\end{tabular}

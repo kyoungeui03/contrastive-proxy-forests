@@ -1,0 +1,207 @@
+{
+  "spec": {
+    "bundle": "nhanes_statin",
+    "x_variant": "main",
+    "x_cols": [
+      "age",
+      "male",
+      "race_mexam",
+      "race_othhisp",
+      "race_nhblack",
+      "race_othrace",
+      "educ",
+      "educ_missing",
+      "pir",
+      "pir_missing",
+      "bmi",
+      "bmi_missing",
+      "smk_former",
+      "smk_current",
+      "diabetes",
+      "hypertension",
+      "cvd",
+      "cancer",
+      "cycle_d"
+    ],
+    "horizon": 120.0,
+    "max_n": null,
+    "d": 8,
+    "seed": 20261024,
+    "engine_profile": "depth",
+    "base_epochs": 20,
+    "rows_sha1": "6cab3dd69822e94412a36d296c191575af6a876d",
+    "inputs": "raw"
+  },
+  "benchmark": {
+    "source": "CTT 2010 (Lancet): all-cause mortality RR 0.90 (0.87-0.93) per 1.0 mmol/L LDL reduction",
+    "expected": "modest benefit (tau > 0)"
+  },
+  "results": [
+    {
+      "arm": "nccsf",
+      "target": "RMST",
+      "horizon": 120.0,
+      "ate": 3.02830321982688,
+      "n": 4927,
+      "att": 4.120116751544184,
+      "sd_tau": 2.7111363836706084,
+      "B": 250,
+      "ci_percentile": [
+        1.5797313110502187,
+        4.442785870873867
+      ],
+      "ci_bca": [
+        1.5267978986254354,
+        4.387551076085882
+      ],
+      "p_percentile": 0.00796812749003984,
+      "prediction_mode": "oof",
+      "bootstrap": "dirichlet",
+      "usage": "proximal",
+      "rep_kind": "pca",
+      "groups": {},
+      "sigma_min": 0.0011445317812266392
+    },
+    {
+      "arm": "cpf_cca",
+      "target": "RMST",
+      "horizon": 120.0,
+      "ate": 2.9406007117516437,
+      "n": 4927,
+      "att": 3.807692491612042,
+      "sd_tau": 2.2619111731815056,
+      "B": 250,
+      "ci_percentile": [
+        1.6395991551459592,
+        4.572131626997392
+      ],
+      "ci_bca": [
+        1.6395991551459592,
+        4.572131626997392
+      ],
+      "p_percentile": 0.00796812749003984,
+      "prediction_mode": "oof",
+      "bootstrap": "dirichlet",
+      "usage": "proximal",
+      "rep_kind": "cca",
+      "groups": {},
+      "sigma_min": 0.0008275669251440489
+    },
+    {
+      "arm": "csf_x",
+      "target": "RMST",
+      "horizon": 120.0,
+      "ate": 3.3756382952976884,
+      "n": 4927,
+      "att": 3.541334644529126,
+      "sd_tau": 2.5931140011428413,
+      "B": 250,
+      "ci_percentile": [
+        1.8815369218774591,
+        4.976814351696675
+      ],
+      "ci_bca": [
+        1.7759147040713286,
+        4.924700185459293
+      ],
+      "p_percentile": 0.00796812749003984,
+      "prediction_mode": "production",
+      "bootstrap": "iid",
+      "usage": "none",
+      "rep_kind": "none",
+      "groups": {}
+    },
+    {
+      "arm": "nccsf",
+      "target": "survival.probability",
+      "horizon": 120.0,
+      "ate": 0.029686866751488194,
+      "n": 4927,
+      "att": 0.039967828904343396,
+      "sd_tau": 0.027006965596768153,
+      "B": 250,
+      "ci_percentile": [
+        0.010221824882517572,
+        0.05266483840951431
+      ],
+      "ci_bca": [
+        0.010221824882517572,
+        0.05266483840951431
+      ],
+      "p_percentile": 0.00796812749003984,
+      "risk0_km": 0.19560155239327215,
+      "rr": 0.8482278571501292,
+      "e_value_point": 1.6382148167540371,
+      "e_value_ci": 1.2963459398066037,
+      "prediction_mode": "oof",
+      "bootstrap": "dirichlet",
+      "usage": "proximal",
+      "rep_kind": "pca",
+      "groups": {},
+      "sigma_min": 0.0011445317812266392
+    },
+    {
+      "arm": "cpf_cca",
+      "target": "survival.probability",
+      "horizon": 120.0,
+      "ate": 0.030032430601954842,
+      "n": 4927,
+      "att": 0.03988992253006575,
+      "sd_tau": 0.024260661417088127,
+      "B": 250,
+      "ci_percentile": [
+        0.009356609957794724,
+        0.05344918160002457
+      ],
+      "ci_bca": [
+        0.009356609957794724,
+        0.05344918160002457
+      ],
+      "p_percentile": 0.00796812749003984,
+      "risk0_km": 0.19560155239327215,
+      "rr": 0.8464611848193704,
+      "e_value_point": 1.644304922556973,
+      "e_value_ci": 1.27993815820383,
+      "prediction_mode": "oof",
+      "bootstrap": "dirichlet",
+      "usage": "proximal",
+      "rep_kind": "cca",
+      "groups": {},
+      "sigma_min": 0.0008275669251440489
+    },
+    {
+      "arm": "csf_x",
+      "target": "survival.probability",
+      "horizon": 120.0,
+      "ate": 0.03478489857638534,
+      "n": 4927,
+      "att": 0.03641353636574419,
+      "sd_tau": 0.028931744238793387,
+      "B": 250,
+      "ci_percentile": [
+        0.013902524390512752,
+        0.0599908237708239
+      ],
+      "ci_bca": [
+        0.01048594593327006,
+        0.05753296170118585
+      ],
+      "p_percentile": 0.00796812749003984,
+      "risk0_km": 0.19560155239327215,
+      "rr": 0.8221645066167594,
+      "e_value_point": 1.7292226149980419,
+      "e_value_ci": 1.363513023270667,
+      "prediction_mode": "production",
+      "bootstrap": "iid",
+      "usage": "none",
+      "rep_kind": "none",
+      "groups": {}
+    },
+    {
+      "arm": "naive_km",
+      "target": "survival.probability",
+      "horizon": 120.0,
+      "ate": -0.11419129129787786
+    }
+  ]
+}

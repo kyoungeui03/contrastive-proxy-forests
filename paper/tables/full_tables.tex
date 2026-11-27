@@ -1,0 +1,129 @@
+\begin{table}[H]
+\centering\small
+\caption{CATE error in group A (260 datasets; 80 for S8 and 60 for each other setting). $|$Bias$|$ is the absolute value of the per-dataset mean bias $\mathrm{mean}(\hat\tau-\tau)$, averaged over datasets, and $\Delta$ is the relative change of CPF versus NC-CSF. The paired difference is significant in every cell ($|z|\ge5.1$).}
+\label{tab:fullA}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}l rrr rrr rrr@{}}
+\toprule
+& \multicolumn{3}{c}{RMSE} & \multicolumn{3}{c}{MAE} & \multicolumn{3}{c}{$|$Bias$|$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Setting & \textbf{CPF} & NC-CSF & $\Delta$ & \textbf{CPF} & NC-CSF & $\Delta$ & \textbf{CPF} & NC-CSF & $\Delta$\\
+\midrule
+\multicolumn{10}{@{}l}{\emph{RMST}}\\
+S8   & \textbf{.0294} & .0372 & $-20.9\%$ & \textbf{.0245} & .0321 & $-23.5\%$ & \textbf{.0142} & .0245 & $-42.3\%$\\
+HT3S & \textbf{.0371} & .0475 & $-22.0\%$ & \textbf{.0318} & .0420 & $-24.2\%$ & \textbf{.0215} & .0342 & $-37.1\%$\\
+HBIS & \textbf{.0337} & .0394 & $-14.5\%$ & \textbf{.0281} & .0335 & $-16.2\%$ & \textbf{.0172} & .0242 & $-28.9\%$\\
+HALL & \textbf{.0520} & .0594 & $-12.5\%$ & \textbf{.0467} & .0541 & $-13.7\%$ & \textbf{.0381} & .0475 & $-19.7\%$\\
+Overall & \textbf{.0374} & .0452 & $-17.3\%$ & \textbf{.0322} & .0398 & $-19.2\%$ & \textbf{.0221} & .0320 & $-30.9\%$\\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Survival probability}}\\
+S8   & \textbf{.0573} & .0673 & $-14.8\%$ & \textbf{.0453} & .0538 & $-15.8\%$ & \textbf{.0242} & .0345 & $-29.8\%$\\
+HT3S & \textbf{.0737} & .0865 & $-14.8\%$ & \textbf{.0589} & .0700 & $-15.9\%$ & \textbf{.0360} & .0484 & $-25.6\%$\\
+HBIS & \textbf{.0660} & .0739 & $-10.7\%$ & \textbf{.0527} & .0593 & $-11.2\%$ & \textbf{.0254} & .0332 & $-23.5\%$\\
+HALL & \textbf{.0884} & .0981 & $-9.9\%$  & \textbf{.0734} & .0815 & $-9.9\%$  & \textbf{.0499} & .0601 & $-17.0\%$\\
+Overall & \textbf{.0703} & .0804 & $-12.5\%$ & \textbf{.0566} & .0652 & $-13.2\%$ & \textbf{.0331} & .0433 & $-23.5\%$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{CATE error in group B (80 datasets for D, which adds the weak-confounding cases, and 60 for each other setting; 440 in total). Metrics and $\Delta$ are defined as in Table~\ref{tab:fullA}.}
+\label{tab:fullB}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}l rrr rrr rrr@{}}
+\toprule
+& \multicolumn{3}{c}{RMSE} & \multicolumn{3}{c}{MAE} & \multicolumn{3}{c}{$|$Bias$|$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Setting & \textbf{CPF} & NC-CSF & $\Delta$ & \textbf{CPF} & NC-CSF & $\Delta$ & \textbf{CPF} & NC-CSF & $\Delta$\\
+\midrule
+\multicolumn{10}{@{}l}{\emph{RMST}}\\
+D     & \textbf{.0264} & .0270 & $-2.0\%$ & \textbf{.0217} & .0224 & $-3.0\%$ & \textbf{.0116} & .0122 & $-5.3\%$\\
+HV    & \textbf{.0311} & .0317 & $-1.8\%$ & \textbf{.0255} & .0260 & $-1.8\%$ & \textbf{.0134} & .0148 & $-9.5\%$\\
+HLOW  & \textbf{.0616} & .0623 & $-1.2\%$ & \textbf{.0567} & .0573 & $-1.1\%$ & \textbf{.0486} & .0496 & $-2.0\%$\\
+RARE  & \textbf{.0172} & .0182 & $-5.5\%$ & \textbf{.0112} & .0117 & $-3.7\%$ & .0053 & .0053 & $+0.4\%$\\
+EMOD  & \textbf{.0385} & .0389 & $-1.0\%$ & \textbf{.0292} & .0294 & $-1.0\%$ & \textbf{.0120} & .0126 & $-5.1\%$\\
+MULTI & \textbf{.0300} & .0315 & $-4.7\%$ & \textbf{.0244} & .0263 & $-7.3\%$ & \textbf{.0115} & .0143 & $-20.0\%$\\
+MISS  & \textbf{.0408} & .0427 & $-4.5\%$ & \textbf{.0344} & .0359 & $-4.2\%$ & \textbf{.0250} & .0272 & $-8.1\%$\\
+Overall  & \textbf{.0347} & .0356 & $-2.6\%$ & \textbf{.0287} & .0295 & $-2.8\%$ & \textbf{.0179} & .0191 & $-6.4\%$\\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Survival probability}}\\
+D     & .0528 & .0527 & $+0.1\%$ & \textbf{.0417} & .0418 & $-0.4\%$ & .0194 & .0187 & $+3.9\%$\\
+HV    & \textbf{.0649} & .0661 & $-1.8\%$ & \textbf{.0508} & .0518 & $-1.9\%$ & \textbf{.0250} & .0256 & $-2.5\%$\\
+HLOW  & \textbf{.1033} & .1045 & $-1.2\%$ & \textbf{.0881} & .0889 & $-0.9\%$ & \textbf{.0659} & .0665 & $-0.8\%$\\
+RARE  & \textbf{.0393} & .0412 & $-4.6\%$ & \textbf{.0280} & .0291 & $-3.7\%$ & \textbf{.0113} & .0117 & $-3.2\%$\\
+EMOD  & \textbf{.0748} & .0763 & $-1.9\%$ & \textbf{.0530} & .0544 & $-2.6\%$ & \textbf{.0170} & .0170 & $-0.1\%$\\
+MULTI & \textbf{.0578} & .0603 & $-4.1\%$ & \textbf{.0446} & .0472 & $-5.6\%$ & \textbf{.0207} & .0238 & $-13.2\%$\\
+MISS  & \textbf{.0769} & .0793 & $-2.9\%$ & \textbf{.0611} & .0628 & $-2.7\%$ & \textbf{.0386} & .0405 & $-4.6\%$\\
+Overall  & \textbf{.0665} & .0679 & $-2.1\%$ & \textbf{.0520} & .0532 & $-2.3\%$ & \textbf{.0279} & .0286 & $-2.7\%$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Survival-probability version of Table~\ref{tab:baselines}: CATE error of every method (group means).}
+\label{tab:baselinesSP}
+\begin{tabular}{@{}l rrr rrr@{}}
+\toprule
+& \multicolumn{3}{c}{Group A} & \multicolumn{3}{c}{Group B}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Method & RMSE & MAE & $|$Bias$|$ & RMSE & MAE & $|$Bias$|$\\
+\midrule
+NC-CSF oracle & .0472 & .0352 & .0161 & .0473 & .0347 & .0142\\
+\midrule
+\textbf{CPF} & \textbf{.0703} & \textbf{.0566} & \textbf{.0331} & \textbf{.0665} & \textbf{.0520} & \textbf{.0279}\\
+NC-CSF & .0804 & .0652 & .0433 & .0679 & .0532 & .0286\\
+GRF-cov & .0923 & .0779 & .0488 & .0828 & .0696 & .0331\\
+RSF-T & .1090 & .0863 & .0558 & .0988 & .0750 & .0418\\
+RSF-S & .1139 & .0902 & .0866 & .1103 & .0847 & .0818\\
+CSF-X & .1285 & .1082 & .0891 & .1306 & .1084 & .0891\\
+GRF-X & .1246 & .1057 & .0888 & .1269 & .1059 & .0883\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Survival-probability CATE error of the ablation ladder (group means).}
+\label{tab:ablationSP}
+\begin{tabular}{@{}l rrr rrr@{}}
+\toprule
+& \multicolumn{3}{c}{Group A} & \multicolumn{3}{c}{Group B}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Variant & RMSE & MAE & $|$Bias$|$ & RMSE & MAE & $|$Bias$|$\\
+\midrule
+\textbf{CPF} & \textbf{.0703} & \textbf{.0566} & .0331 & \textbf{.0665} & \textbf{.0520} & \textbf{.0279}\\
+w/o $X$-conditioning & .0706 & .0569 & .0334 & .0668 & .0523 & .0280\\
+w/o bridges & .0819 & .0694 & .0325 & .0799 & .0664 & .0289\\
+InfoNCE heads & .0843 & .0688 & .0478 & .0970 & .0774 & .0559\\
+CCA $\to$ PCA & .0804 & .0652 & .0433 & .0679 & .0532 & .0286\\
+w/o dictionary (CPF) & .0848 & .0695 & .0465 & .0752 & .0596 & .0360\\
+w/o dictionary (NC-CSF) & .1057 & .0885 & .0677 & .0728 & .0572 & .0333\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Scale experiments around the base setting D, varying the training sample size $n$ and the covariate dimension $p_x$ one at a time (6 strong-confounding cases $\times$ 10 repetitions = 60 datasets per row; pool fixed at 10{,}000). The D row has $n=3{,}000$ and $p_x=5$; it excludes the weak-confounding cases and therefore differs slightly from Table~\ref{tab:fullB}. RMSE columns give the values for CPF and NC-CSF, $\Delta$ is the relative change (\%) of CPF versus NC-CSF, and $^\dagger$ marks $|z|<2$. Removing $X$-conditioning increased RMSE by at most 1.7\% in any cell.}
+\label{tab:scale}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lrr rrrrr rrrrr@{}}
+\toprule
+& & & \multicolumn{5}{c}{RMST} & \multicolumn{5}{c}{Survival probability}\\
+\cmidrule(lr){4-8}\cmidrule(l){9-13}
+Setting & $n$ & $p_x$ & CPF & NC-CSF & $\Delta$RMSE & $\Delta$MAE & $\Delta|$Bias$|$ & CPF & NC-CSF & $\Delta$RMSE & $\Delta$MAE & $\Delta|$Bias$|$\\
+\midrule
+N1000 & 1{,}000 & 5 & .0395 & .0387 & $+1.9^\dagger$ & $+2.3^\dagger$ & $+2.6^\dagger$ & .0787 & .0803 & $-2.0^\dagger$ & $-1.8^\dagger$ & $-4.1^\dagger$\\
+D     & 3{,}000 & 5 & .0297 & .0302 & $-1.8^\dagger$ & $-2.9$ & $-5.9^\dagger$ & .0592 & .0587 & $+0.9^\dagger$ & $+0.3^\dagger$ & $+8.5^\dagger$\\
+N8000 & 8{,}000 & 5 & .0263 & .0270 & $-2.5^\dagger$ & $-3.3$ & $-8.1^\dagger$ & .0499 & .0514 & $-2.8$ & $-4.1$ & $+2.1^\dagger$\\
+\midrule
+X2    & 3{,}000 & 2 & .0279 & .0274 & $+1.8^\dagger$ & $+1.0^\dagger$ & $+5.4^\dagger$ & .0559 & .0563 & $-0.7^\dagger$ & $-1.3^\dagger$ & $-0.8^\dagger$\\
+X10   & 3{,}000 & 10 & .0349 & .0346 & $+1.0^\dagger$ & $+0.3^\dagger$ & $-4.0^\dagger$ & .0650 & .0648 & $+0.3^\dagger$ & $-0.1^\dagger$ & $+2.4^\dagger$\\
+X20   & 3{,}000 & 20 & .0403 & .0407 & $-1.0^\dagger$ & $-1.7^\dagger$ & $-6.3^\dagger$ & .0651 & .0647 & $+0.7^\dagger$ & $+0.3^\dagger$ & $+0.5^\dagger$\\
+X40   & 3{,}000 & 40 & .0435 & .0441 & $-1.4^\dagger$ & $-1.2^\dagger$ & $-3.3^\dagger$ & .0690 & .0701 & $-1.6^\dagger$ & $-0.4^\dagger$ & $-6.3^\dagger$\\
+\bottomrule
+\end{tabular}
+\end{table}
+

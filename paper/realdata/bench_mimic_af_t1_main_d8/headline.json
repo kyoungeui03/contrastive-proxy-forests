@@ -1,0 +1,169 @@
+{
+  "spec": {
+    "bundle": "mimic_af",
+    "x_variant": "main",
+    "x_cols": [
+      "age",
+      "sex",
+      "race_white",
+      "hypertension",
+      "diabetes",
+      "heart_failure",
+      "prior_stroke",
+      "vascular",
+      "renal",
+      "liver",
+      "prior_bleeding",
+      "alcohol",
+      "prior_mi",
+      "prior_med_count_log",
+      "prior_visit_count_log",
+      "visit_emergency",
+      "creatinine_baseline",
+      "creatinine_baseline_measured",
+      "hemoglobin_baseline",
+      "hemoglobin_baseline_measured"
+    ],
+    "horizon": 360.0,
+    "max_n": null,
+    "d": 8,
+    "seed": 20261024,
+    "engine_profile": "depth",
+    "base_epochs": 20,
+    "rows_sha1": "e6275b327cd023873f99b580950545a8f5042940",
+    "tab_version": {
+      "version": "t1",
+      "z_cols": [
+        "language_english",
+        "insurance_private",
+        "admit_dow_weekend",
+        "index_year_centered"
+      ],
+      "w_cols": [
+        "platelet_baseline",
+        "platelet_baseline_measured",
+        "albumin_baseline",
+        "albumin_baseline_measured",
+        "alt_baseline_log",
+        "alt_baseline_measured",
+        "ast_baseline_log",
+        "ast_baseline_measured"
+      ],
+      "rationale": "every candidate on its side (the NC-CSF paper's construction)"
+    }
+  },
+  "benchmark": {
+    "source": "Aguilar & Hart 2005 (Cochrane, PMID 16034869): all-cause death OR 0.69 (95% CI 0.50-0.94), adjusted-dose warfarin vs placebo, non-valvular AF, primary prevention",
+    "horizon": 360.0,
+    "assumption": "OR read as a proportional hazard ratio; S1 = S0^theta applied to the cohort's Kaplan-Meier curve",
+    "expected": "benefit (tau > 0)",
+    "cohort_km": {
+      "S0_at_h": 0.8030261723009818,
+      "point": {
+        "survival.probability": 0.05650868387529062,
+        "RMST": 13.344938319825115
+      },
+      "range": {
+        "survival.probability": [
+          0.010639357826748852,
+          0.09309110367408935
+        ],
+        "RMST": [
+          2.5320086405818008,
+          21.854577575266845
+        ]
+      }
+    },
+    "untreated_km": {
+      "S0_at_h": 0.7783842794759814,
+      "point": {
+        "survival.probability": 0.06286343778170733,
+        "RMST": 15.29906044450805
+      },
+      "range": {
+        "survival.probability": [
+          0.011789133428458776,
+          0.10387661134712511
+        ],
+        "RMST": [
+          2.894099466317651,
+          25.112694705575393
+        ]
+      }
+    },
+    "survival.probability": [
+      0.010639357826748852,
+      0.09309110367408935
+    ],
+    "RMST": [
+      2.5320086405818008,
+      21.854577575266845
+    ]
+  },
+  "results": [
+    {
+      "arm": "nccsf_tabular",
+      "target": "RMST",
+      "horizon": 360.0,
+      "ate": 17.982361894902137,
+      "n": 7336,
+      "att": 17.79640486405901,
+      "sd_tau": 9.032098207405205,
+      "B": 250,
+      "ci_percentile": [
+        13.540233684819855,
+        21.554714871249377
+      ],
+      "ci_bca": [
+        13.54163406598948,
+        21.575192155197957
+      ],
+      "p_percentile": 0.00796812749003984,
+      "prediction_mode": "oof",
+      "bootstrap": "dirichlet",
+      "usage": "proximal",
+      "rep_kind": "tabular",
+      "groups": {}
+    },
+    {
+      "arm": "nccsf_tabular",
+      "target": "survival.probability",
+      "horizon": 360.0,
+      "ate": 0.060727282985902103,
+      "n": 7336,
+      "att": 0.06004617021409664,
+      "sd_tau": 0.02655525565352835,
+      "B": 250,
+      "ci_percentile": [
+        0.04266031452681974,
+        0.07651980062753999
+      ],
+      "ci_bca": [
+        0.04244714678751875,
+        0.07629145517310656
+      ],
+      "p_percentile": 0.00796812749003984,
+      "risk0_km": 0.22161572052401857,
+      "rr": 0.7259793536202658,
+      "e_value_point": 2.0985029486086093,
+      "e_value_ci": 1.7817199233534087,
+      "prediction_mode": "oof",
+      "bootstrap": "dirichlet",
+      "usage": "proximal",
+      "rep_kind": "tabular",
+      "groups": {}
+    },
+    {
+      "arm": "naive_km",
+      "target": "survival.probability",
+      "horizon": 360.0,
+      "ate": 0.06559249846306014,
+      "se": 0.00924357160764948,
+      "ci_percentile": [
+        0.04747543088064504,
+        0.08370956604547525
+      ],
+      "ci_kind": "greenwood"
+    }
+  ]
+}

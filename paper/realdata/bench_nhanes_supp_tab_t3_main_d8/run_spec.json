@@ -1,0 +1,44 @@
+{
+  "bundle": "nhanes_supp_tab",
+  "x_variant": "main",
+  "x_cols": [
+    "age",
+    "male",
+    "race_mexam",
+    "race_othhisp",
+    "race_nhblack",
+    "race_othrace",
+    "educ",
+    "educ_missing",
+    "pir",
+    "pir_missing",
+    "bmi",
+    "bmi_missing",
+    "smk_former",
+    "smk_current",
+    "diabetes",
+    "hypertension",
+    "cvd",
+    "cancer",
+    "cycle_d"
+  ],
+  "horizon": 120.0,
+  "max_n": null,
+  "d": 8,
+  "seed": 20261024,
+  "engine_profile": "depth",
+  "base_epochs": 20,
+  "rows_sha1": "23fa2d51ea2e74828e7b7da8de68c6a771470ac1",
+  "tab_version": {
+    "version": "t3",
+    "z_cols": [
+      "hc_visits",
+      "hosp_1y"
+    ],
+    "w_cols": [
+      "arthritis",
+      "copd"
+    ],
+    "rationale": "health-care use (Z) x chronic comorbidity (W)"
+  }
+}

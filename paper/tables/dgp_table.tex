@@ -1,0 +1,52 @@
+\begin{table}[H]
+\centering\footnotesize
+\caption{Synthetic data-generating model, cases, and evaluation settings. $\sigma(\cdot)$ is the logistic function and $B_\cdot$ are smooth basis functions over the length of a modality.}
+\label{tab:dgp}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}p{0.79\textwidth}@{}}
+\toprule
+\multicolumn{2}{@{}l}{\textbf{Latent variables and covariates}}\\
+Covariates & $X\sim N(0,I_5)$\\
+Confounder & $U\sim N(0,1)$\\
+Shared factor & $V\sim N(0,1)$; enters both modalities only, unrelated to treatment, outcome, and censoring\\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Treatment, survival, censoring}}\\
+Treatment & Linear: $\mathrm{logit}\,P(A=1)=b_0+X^\top\alpha+\gamma_uU$; nonlinear: $b_0+\sum_k\alpha'_ks_k(X)+\gamma_u\sigma(U)$, $s(X)=(\sigma(X_1),\sigma(X_2),\sigma(X_3),X_1X_2,X_2X_3)$; $\alpha\sim N(0,0.5^2I)$; $b_0$ calibrated to $P(A=1)=0.5$\\
+Event time & Weibull proportional hazards (shape 1.5, scale 0.4); $\eta_0=X^\top\beta+\beta_uU$ (nonlinear outcome adds $X_1^2$, $X_2^2$, $X_1U$, $0.5\sigma(U)$), $\eta_1=\eta_0+\tau_{\log HR}$, $\beta\sim N(0,0.4^2I)$; the two potential outcomes share the same uniform draw\\
+Censoring & Weibull (shape 1.2); $\eta_c=X^\top\beta_c+0.3U$, $\beta_c\sim N(0,0.3^2I)$; scale calibrated to \pct{35} censoring\\
+Truth & Unit-level effects $\tau_{\rm RMST}$, $\tau_{\rm SP}$ given $(X,U)$, computed in closed form at $t_0=0.75$\\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Modalities}}\\
+Treatment side (notes) & Continuous signal of length 64, $f(U)^\top B_u+0.7\,(X^\top c_z)B_x+V B_v$ (+ style) + noise, $f(U)=(\tanh U,\,(U^2-1)/\sqrt2,\,\sin(1.5U)/0.7)$; the noisy signal is tokenized into 32 global quantile bins\\
+Outcome side (ECG) & Length 500, $t\in[0,1]$: $(1+0.6\tanh U)\sin(2\pi(3+2\sigma(U))t+\varphi)+0.8\exp\{-((t-0.3-0.15\tanh U)/0.05)^2\}$ $+\,0.7(X^\top c_w)(t-0.5)+V\exp\{-((t-0.7)/0.08)^2\}$ (+ style) + noise, $\varphi\sim{\rm Unif}[0,2\pi)$\\
+Element-wise SNR & Variance of the $U$ component / noise variance $=(1.5/\sigma)^2$: informative cases 1.78 (treatment side) and 0.96 (outcome side); noisy cases 0.042 and 0.099\\
+Base embedding & Per-modality 64-dimensional autoencoder (reconstruction loss, 20 epochs), trained on the pool only and then frozen\\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Cases} \;(treatment/outcome model; proxies; $\beta_u$ = $U\to T$, $\gamma_u$ = $U\to A$, $\tau_{\log HR}$)}\\
+1, 3 & Linear/linear; informative (0.8, 0.8, $-0.6$), noisy (0.9, 0.9, $-0.5$)\\
+5, 7 & Linear/nonlinear; informative (0.8, 0.9, $-0.7$), noisy (1.1, 0.9, $-0.5$)\\
+9, 11 & Nonlinear/nonlinear; informative (1.0, 1.0, $-0.7$), noisy (1.1, 0.9, $-0.5$)\\
+2, 10 (S8, D only) & Weak confounding, informative: linear/linear (0.3, 0.2, $-0.25$), nonlinear/nonlinear (0.2, 0.2, $-0.3$)\\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Group A: modality-specific variation} \;(3 style factors per modality, $N(0,1)$, smooth bases,}\\
+\multicolumn{2}{@{}l}{\quad independent across modalities; element-wise variance = multiplier $\times$ variance of the $U$ component)}\\
+S8 & Style $\times8$\\
+HT3S & $t_3$ noise (matched to the Gaussian interquartile range) + style $\times8$\\
+HBIS & Binarization (2-symbol tokens, 1-bit waveform at the median) + style $\times2$\\
+HALL & $t_3$ noise + SNR $\times0.25$ + style $\times8$ + $V\times2$\\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Group B: base setting, survival realism, and generality}}\\
+D & Base setting: no style, SNR and loadings as above\\
+HV & $V$ loading $\times3$ (the strongest shared signal is a non-confounder)\\
+HLOW & SNR $\times0.05$\\
+RARE & Event-time scale $\times10$ (\pct{10}--\pct{25} events before the horizon)\\
+EMOD & Treated-arm log hazard ratio $+0.4\,U$ (effect modification by the confounder)\\
+MULTI & Treatment side = notes + medication tokens (length 32, vocabulary 16); outcome side = waveform + lab panel (12 values)\\
+MISS & \pct{40} of outcome-side modality missing completely at random (zero-filled + missingness indicator)\\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Samples and repetitions}}\\
+Sizes & Unlabeled pool 10{,}000, training 3{,}000, test 20{,}000 (independent samples from the same population)\\
+Datasets & 6 strong-confounding cases $\times$ 10 repetitions = 60 per setting (80 for S8 and D, which add the 2 weak-confounding cases); 260 in group A, 440 in group B\\
+\bottomrule
+\end{tabular}
+\end{table}

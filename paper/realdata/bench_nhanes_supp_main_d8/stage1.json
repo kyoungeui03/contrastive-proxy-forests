@@ -1,0 +1,97 @@
+{
+  "reps": {
+    "base": {
+      "z": {
+        "d_base": 64,
+        "epochs": 20,
+        "batch_size": 256,
+        "lr": 0.001,
+        "weight_decay": 1e-05,
+        "device": "cpu",
+        "seed": 20261024,
+        "kind": "tokens",
+        "fit_seconds": 27.835914134979248,
+        "final_recon": 2.012173446741971
+      },
+      "w": {
+        "d_base": 64,
+        "epochs": 20,
+        "batch_size": 256,
+        "lr": 0.001,
+        "weight_decay": 1e-05,
+        "device": "cpu",
+        "seed": 20261025,
+        "kind": "waveform",
+        "fit_seconds": 90.04483342170715,
+        "final_recon": 0.6213703534819863
+      },
+      "d_base_z": 64,
+      "d_base_w": 64,
+      "z_kinds": [
+        "tokens"
+      ],
+      "w_kinds": [
+        "waveform"
+      ]
+    },
+    "pca": {
+      "explained_z": 0.999472831931127,
+      "explained_w": 0.9971815221991189
+    },
+    "cca": {
+      "canonical_corr": [
+        0.160665030620424,
+        0.14776788160603155,
+        0.1334994871773328,
+        0.12195442213518227,
+        0.1137563030126579,
+        0.10444536062595018,
+        0.09455664542688307,
+        0.0902771442613326
+      ],
+      "xcond": true
+    },
+    "cca_nox": {
+      "canonical_corr": [
+        0.22686068600122294,
+        0.1562714202474501,
+        0.14832976688807395,
+        0.11917923405098517,
+        0.11516830562675597,
+        0.11107984043692723,
+        0.09789818873494523,
+        0.09460127832164705
+      ],
+      "xcond": false
+    },
+    "infonce": {
+      "d": 8,
+      "epochs": 60,
+      "batch_size": 256,
+      "lr": 0.001,
+      "weight_decay": 1e-05,
+      "tau": 0.1,
+      "lambda_spec": 0.01,
+      "kernel_kind": "knn",
+      "kernel_quantile": 0.1,
+      "kernel_floor": 0.05,
+      "xcond": false,
+      "spectral": true,
+      "head_kind": "mlp",
+      "sim": "cosine",
+      "objective": "infonce",
+      "lambda_off": 1.0,
+      "leak_ay": false,
+      "lambda_leak": 1.0,
+      "device": "cpu",
+      "seed": 20261024,
+      "z_kind": "tabular",
+      "w_kind": "tabular",
+      "verbose": false,
+      "fit_seconds": 5.1744160652160645,
+      "final_loss": 5.557509517669677
+    }
+  },
+  "seconds": 130.4847855567932,
+  "n_pool": 2805
+}

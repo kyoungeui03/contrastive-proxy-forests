@@ -1,0 +1,110 @@
+{
+  "spec": {
+    "bundle": "nhanes_statin_tab",
+    "x_variant": "main",
+    "x_cols": [
+      "age",
+      "male",
+      "race_mexam",
+      "race_othhisp",
+      "race_nhblack",
+      "race_othrace",
+      "educ",
+      "educ_missing",
+      "pir",
+      "pir_missing",
+      "bmi",
+      "bmi_missing",
+      "smk_former",
+      "smk_current",
+      "diabetes",
+      "hypertension",
+      "cvd",
+      "cancer",
+      "cycle_d"
+    ],
+    "horizon": 120.0,
+    "max_n": null,
+    "d": 8,
+    "seed": 20261024,
+    "engine_profile": "depth",
+    "base_epochs": 20,
+    "rows_sha1": "6cab3dd69822e94412a36d296c191575af6a876d",
+    "tab_version": {
+      "version": "t3",
+      "z_cols": [
+        "hc_visits",
+        "hosp_1y"
+      ],
+      "w_cols": [
+        "arthritis",
+        "copd"
+      ],
+      "rationale": "health-care use (Z) x chronic comorbidity (W)"
+    }
+  },
+  "benchmark": {
+    "source": "CTT 2010 (Lancet): all-cause mortality RR 0.90 (0.87-0.93) per 1.0 mmol/L LDL reduction",
+    "expected": "modest benefit (tau > 0)"
+  },
+  "results": [
+    {
+      "arm": "nccsf_tabular",
+      "target": "RMST",
+      "horizon": 120.0,
+      "ate": 3.412861472336717,
+      "n": 4927,
+      "att": 4.554122653729706,
+      "sd_tau": 3.1132011209067523,
+      "B": 250,
+      "ci_percentile": [
+        2.020062634732298,
+        4.768220742987886
+      ],
+      "ci_bca": [
+        2.007112434145193,
+        4.755123351803171
+      ],
+      "p_percentile": 0.00796812749003984,
+      "prediction_mode": "oof",
+      "bootstrap": "dirichlet",
+      "usage": "proximal",
+      "rep_kind": "tabular",
+      "groups": {}
+    },
+    {
+      "arm": "nccsf_tabular",
+      "target": "survival.probability",
+      "horizon": 120.0,
+      "ate": 0.032642342972821016,
+      "n": 4927,
+      "att": 0.04581196368918366,
+      "sd_tau": 0.03594406943830422,
+      "B": 250,
+      "ci_percentile": [
+        0.014050790641206233,
+        0.05284462976423523
+      ],
+      "ci_bca": [
+        0.006733670642072271,
+        0.049644226280731056
+      ],
+      "p_percentile": 0.00796812749003984,
+      "risk0_km": 0.19560155239327215,
+      "rr": 0.833118180436569,
+      "e_value_point": 1.690650553497618,
+      "e_value_ci": 1.3661541243009863,
+      "prediction_mode": "oof",
+      "bootstrap": "dirichlet",
+      "usage": "proximal",
+      "rep_kind": "tabular",
+      "groups": {}
+    },
+    {
+      "arm": "naive_km",
+      "target": "survival.probability",
+      "horizon": 120.0,
+      "ate": -0.11419129129787786
+    }
+  ]
+}

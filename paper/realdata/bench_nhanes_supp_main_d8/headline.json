@@ -1,0 +1,206 @@
+{
+  "spec": {
+    "bundle": "nhanes_supp",
+    "x_variant": "main",
+    "x_cols": [
+      "age",
+      "male",
+      "race_mexam",
+      "race_othhisp",
+      "race_nhblack",
+      "race_othrace",
+      "educ",
+      "educ_missing",
+      "pir",
+      "pir_missing",
+      "bmi",
+      "bmi_missing",
+      "smk_former",
+      "smk_current",
+      "diabetes",
+      "hypertension",
+      "cvd",
+      "cancer",
+      "cycle_d"
+    ],
+    "horizon": 120.0,
+    "max_n": null,
+    "d": 8,
+    "seed": 20261024,
+    "engine_profile": "depth",
+    "base_epochs": 20,
+    "rows_sha1": "23fa2d51ea2e74828e7b7da8de68c6a771470ac1"
+  },
+  "benchmark": {
+    "source": "RCTs of common supplements on mortality are null or near-null: multivitamin PHS II (Gaziano, JAMA 2012; cancer mortality HR 0.88, 0.77-1.01; total mortality not significantly reduced), vitamin D / omega-3 VITAL (to verify)",
+    "expected": "null (tau ~ 0)"
+  },
+  "results": [
+    {
+      "arm": "nccsf",
+      "target": "RMST",
+      "horizon": 120.0,
+      "ate": -0.31313760326509604,
+      "n": 4921,
+      "att": -0.2451636460051351,
+      "sd_tau": 1.223733533167795,
+      "B": 250,
+      "ci_percentile": [
+        -1.3707152215639808,
+        1.0091294096470873
+      ],
+      "ci_bca": [
+        -1.476666763665317,
+        0.8840094108545433
+      ],
+      "p_percentile": 0.6772908366533864,
+      "prediction_mode": "oof",
+      "bootstrap": "dirichlet",
+      "usage": "proximal",
+      "rep_kind": "pca",
+      "groups": {},
+      "sigma_min": 0.0002903543881979933
+    },
+    {
+      "arm": "cpf_cca",
+      "target": "RMST",
+      "horizon": 120.0,
+      "ate": -0.09697779703140035,
+      "n": 4921,
+      "att": -0.04923898942170468,
+      "sd_tau": 1.1700340183612326,
+      "B": 250,
+      "ci_percentile": [
+        -1.18931631317333,
+        1.217298478062702
+      ],
+      "ci_bca": [
+        -1.2871881106342498,
+        1.112250204544271
+      ],
+      "p_percentile": 0.9800796812749004,
+      "prediction_mode": "oof",
+      "bootstrap": "dirichlet",
+      "usage": "proximal",
+      "rep_kind": "cca",
+      "groups": {},
+      "sigma_min": 0.007104409201687617
+    },
+    {
+      "arm": "csf_x",
+      "target": "RMST",
+      "horizon": 120.0,
+      "ate": 0.5034010667965475,
+      "n": 4921,
+      "att": 0.8689134527919983,
+      "sd_tau": 2.3847267467720656,
+      "B": 250,
+      "ci_percentile": [
+        -1.1443992022673424,
+        1.9606114659074483
+      ],
+      "ci_bca": [
+        -0.7339547706598832,
+        2.141047303095692
+      ],
+      "p_percentile": 0.5896414342629482,
+      "prediction_mode": "production",
+      "bootstrap": "iid",
+      "usage": "none",
+      "rep_kind": "none",
+      "groups": {}
+    },
+    {
+      "arm": "nccsf",
+      "target": "survival.probability",
+      "horizon": 120.0,
+      "ate": -0.003018699173103648,
+      "n": 4921,
+      "att": -0.0021448513251933637,
+      "sd_tau": 0.019335500095125215,
+      "B": 250,
+      "ci_percentile": [
+        -0.01919703860070937,
+        0.014443964057760383
+      ],
+      "ci_bca": [
+        -0.020147298996327292,
+        0.013361707865657402
+      ],
+      "p_percentile": 0.796812749003984,
+      "risk0_km": 0.2072936660268716,
+      "rr": 1.014562428418398,
+      "e_value_point": 1.1361127996224343,
+      "e_value_ci": 1.0,
+      "prediction_mode": "oof",
+      "bootstrap": "dirichlet",
+      "usage": "proximal",
+      "rep_kind": "pca",
+      "groups": {},
+      "sigma_min": 0.0002903543881979933
+    },
+    {
+      "arm": "cpf_cca",
+      "target": "survival.probability",
+      "horizon": 120.0,
+      "ate": -0.0005392568547497351,
+      "n": 4921,
+      "att": -0.00030820445861233855,
+      "sd_tau": 0.01899749334463659,
+      "B": 250,
+      "ci_percentile": [
+        -0.01617136639066829,
+        0.016926516867720145
+      ],
+      "ci_bca": [
+        -0.01829630715531831,
+        0.015871592762012908
+      ],
+      "p_percentile": 0.9561752988047809,
+      "risk0_km": 0.2072936660268716,
+      "rr": 1.0026014150122649,
+      "e_value_point": 1.05367178188319,
+      "e_value_ci": 1.0,
+      "prediction_mode": "oof",
+      "bootstrap": "dirichlet",
+      "usage": "proximal",
+      "rep_kind": "cca",
+      "groups": {},
+      "sigma_min": 0.007104409201687617
+    },
+    {
+      "arm": "csf_x",
+      "target": "survival.probability",
+      "horizon": 120.0,
+      "ate": 0.007489150303522225,
+      "n": 4921,
+      "att": 0.012170618539325533,
+      "sd_tau": 0.03229655882971396,
+      "B": 250,
+      "ci_percentile": [
+        -0.0172895299853028,
+        0.029940889236569686
+      ],
+      "ci_bca": [
+        -0.01816542013421954,
+        0.029792236237752682
+      ],
+      "p_percentile": 0.5099601593625498,
+      "risk0_km": 0.2072936660268716,
+      "rr": 0.9638717841839345,
+      "e_value_point": 1.2346810614981227,
+      "e_value_ci": 1.0,
+      "prediction_mode": "production",
+      "bootstrap": "iid",
+      "usage": "none",
+      "rep_kind": "none",
+      "groups": {}
+    },
+    {
+      "arm": "naive_km",
+      "target": "survival.probability",
+      "horizon": 120.0,
+      "ate": -0.022526566613240706
+    }
+  ]
+}

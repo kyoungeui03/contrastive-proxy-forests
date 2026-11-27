@@ -1,0 +1,53 @@
+{
+  "bundle": "mimic_af",
+  "x_variant": "main",
+  "x_cols": [
+    "age",
+    "sex",
+    "race_white",
+    "hypertension",
+    "diabetes",
+    "heart_failure",
+    "prior_stroke",
+    "vascular",
+    "renal",
+    "liver",
+    "prior_bleeding",
+    "alcohol",
+    "prior_mi",
+    "prior_med_count_log",
+    "prior_visit_count_log",
+    "visit_emergency",
+    "creatinine_baseline",
+    "creatinine_baseline_measured",
+    "hemoglobin_baseline",
+    "hemoglobin_baseline_measured"
+  ],
+  "horizon": 360.0,
+  "max_n": null,
+  "d": 8,
+  "seed": 20261024,
+  "engine_profile": "depth",
+  "base_epochs": 20,
+  "rows_sha1": "e6275b327cd023873f99b580950545a8f5042940",
+  "tab_version": {
+    "version": "t1",
+    "z_cols": [
+      "language_english",
+      "insurance_private",
+      "admit_dow_weekend",
+      "index_year_centered"
+    ],
+    "w_cols": [
+      "platelet_baseline",
+      "platelet_baseline_measured",
+      "albumin_baseline",
+      "albumin_baseline_measured",
+      "alt_baseline_log",
+      "alt_baseline_measured",
+      "ast_baseline_log",
+      "ast_baseline_measured"
+    ],
+    "rationale": "every candidate on its side (the NC-CSF paper's construction)"
+  }
+}

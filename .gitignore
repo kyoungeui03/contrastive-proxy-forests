@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+.ipynb_checkpoints/
+# run outputs and data stay local: results/ holds per-row fits and caches, data/ the downloads and bundles
+/results/
+/data/
+*.npz
+*.npy

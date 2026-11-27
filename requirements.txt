@@ -1,0 +1,17 @@
+# Python >= 3.10.  Install PyTorch for your platform first (https://pytorch.org); CPU is enough.
+# The GRF baselines also need R with the grf package: install.packages("grf").
+numpy>=1.26
+pandas>=2.0
+scipy>=1.11
+scikit-learn>=1.4
+econml>=0.15
+lifelines>=0.28
+scikit-survival>=0.22
+xgboost>=2.0
+statsmodels>=0.14
+matplotlib>=3.8
+# real-data experiments
+duckdb>=1.0
+pyarrow
+wfdb>=4.1
+transformers>=4.44,<5

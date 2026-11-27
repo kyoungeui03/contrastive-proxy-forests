@@ -1,0 +1,44 @@
+{
+  "bundle": "nhanes_statin_tab",
+  "x_variant": "main",
+  "x_cols": [
+    "age",
+    "male",
+    "race_mexam",
+    "race_othhisp",
+    "race_nhblack",
+    "race_othrace",
+    "educ",
+    "educ_missing",
+    "pir",
+    "pir_missing",
+    "bmi",
+    "bmi_missing",
+    "smk_former",
+    "smk_current",
+    "diabetes",
+    "hypertension",
+    "cvd",
+    "cancer",
+    "cycle_d"
+  ],
+  "horizon": 120.0,
+  "max_n": null,
+  "d": 8,
+  "seed": 20261024,
+  "engine_profile": "depth",
+  "base_epochs": 20,
+  "rows_sha1": "6cab3dd69822e94412a36d296c191575af6a876d",
+  "tab_version": {
+    "version": "t1",
+    "z_cols": [
+      "chol_checked",
+      "routine_care"
+    ],
+    "w_cols": [
+      "srh",
+      "health_worse"
+    ],
+    "rationale": "health-care access (Z) x self-rated health (W)"
+  }
+}

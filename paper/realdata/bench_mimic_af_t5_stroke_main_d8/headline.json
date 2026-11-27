@@ -1,0 +1,165 @@
+{
+  "spec": {
+    "bundle": "mimic_af",
+    "x_variant": "main",
+    "x_cols": [
+      "age",
+      "sex",
+      "race_white",
+      "hypertension",
+      "diabetes",
+      "heart_failure",
+      "prior_stroke",
+      "vascular",
+      "renal",
+      "liver",
+      "prior_bleeding",
+      "alcohol",
+      "prior_mi",
+      "prior_med_count_log",
+      "prior_visit_count_log",
+      "visit_emergency",
+      "creatinine_baseline",
+      "creatinine_baseline_measured",
+      "hemoglobin_baseline",
+      "hemoglobin_baseline_measured"
+    ],
+    "horizon": 243.0,
+    "max_n": null,
+    "d": 8,
+    "seed": 20261024,
+    "engine_profile": "depth",
+    "base_epochs": 20,
+    "rows_sha1": "e6275b327cd023873f99b580950545a8f5042940",
+    "tab_version": {
+      "version": "t5",
+      "z_cols": [
+        "admit_dow_weekend",
+        "index_year_centered"
+      ],
+      "w_cols": [
+        "alt_baseline_log",
+        "alt_baseline_measured",
+        "ast_baseline_log",
+        "ast_baseline_measured"
+      ],
+      "rationale": "admission day and era (Z) x liver enzymes (W)"
+    },
+    "endpoint": "stroke"
+  },
+  "benchmark": {
+    "source": "Aguilar & Hart 2005 (Cochrane, PMID 16034869): ischemic stroke OR 0.34 (95% CI 0.23-0.52)",
+    "horizon": 243.0,
+    "assumption": "OR read as a proportional hazard ratio; S1 = S0^theta applied to the cohort's Kaplan-Meier curve",
+    "expected": "benefit (tau > 0)",
+    "cohort_km": {
+      "S0_at_h": 0.9838136705279452,
+      "point": {
+        "survival.probability": 0.010653315206598624,
+        "RMST": 1.589141965632832
+      },
+      "range": {
+        "survival.probability": [
+          0.0077364771422276934,
+          0.012440049764689043
+        ],
+        "RMST": [
+          1.1544997124256597,
+          1.855215959658909
+        ]
+      }
+    },
+    "untreated_km": {
+      "S0_at_h": 0.9815744075450822,
+      "point": {
+        "survival.probability": 0.012122405652164603,
+        "RMST": 1.8081865266288242
+      },
+      "range": {
+        "survival.probability": [
+          0.00880152487396757,
+          0.014157312201555916
+        ],
+        "RMST": [
+          1.3134517068670177,
+          2.111114809506032
+        ]
+      }
+    },
+    "survival.probability": [
+      0.0077364771422276934,
+      0.012440049764689043
+    ],
+    "RMST": [
+      1.1544997124256597,
+      1.855215959658909
+    ]
+  },
+  "results": [
+    {
+      "arm": "nccsf_tabular",
+      "target": "RMST",
+      "horizon": 243.0,
+      "ate": 2.7636495666509524,
+      "n": 7336,
+      "att": 2.877409056455493,
+      "sd_tau": 3.2771951628721676,
+      "B": 250,
+      "ci_percentile": [
+        0.7455193682367147,
+        4.397852136760601
+      ],
+      "ci_bca": [
+        1.0681333557429888,
+        4.6024606490899655
+      ],
+      "p_percentile": 0.01593625498007968,
+      "prediction_mode": "oof",
+      "bootstrap": "dirichlet",
+      "usage": "proximal",
+      "rep_kind": "tabular",
+      "groups": {}
+    },
+    {
+      "arm": "nccsf_tabular",
+      "target": "survival.probability",
+      "horizon": 243.0,
+      "ate": 0.01889222593982352,
+      "n": 7336,
+      "att": 0.019591630743912992,
+      "sd_tau": 0.014315852331009743,
+      "B": 250,
+      "ci_percentile": [
+        0.011385579092583729,
+        0.027066122236031488
+      ],
+      "ci_bca": [
+        0.01138455961628038,
+        0.02704113096020318
+      ],
+      "p_percentile": 0.00796812749003984,
+      "risk0_km": 0.018425592454917816,
+      "rr": -0.02532529068182865,
+      "rr_undefined": "ATE +0.0189 exceeds control risk 0.0184 (implied risk1 < 0)",
+      "e_value_point": NaN,
+      "e_value_ci": NaN,
+      "prediction_mode": "oof",
+      "bootstrap": "dirichlet",
+      "usage": "proximal",
+      "rep_kind": "tabular",
+      "groups": {}
+    },
+    {
+      "arm": "naive_km",
+      "target": "survival.probability",
+      "horizon": 243.0,
+      "ate": 0.005698955778043691,
+      "se": 0.0039980904770306235,
+      "ci_percentile": [
+        -0.0021371576256791584,
+        0.01353506918176654
+      ],
+      "ci_kind": "greenwood"
+    }
+  ]
+}
