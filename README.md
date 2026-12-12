@@ -219,6 +219,17 @@ MIMIC-derived contents fall under the PhysioNet data use agreement.
 
 ## Citation
 
+This work:
+
+```bibtex
+@misc{hong2026cpf,
+  title     = {Contrastive Proxy Forests: Completeness-Preserving Proxy Learning from Multimodal Records},
+  author    = {Hong, K. and Gao, Z. and Liu, R.},
+  year      = {2026},
+  note      = {arXiv:2611.32708}
+}
+```
+
 The NC-CSF engine:
 
 ```bibtex
@@ -230,3 +241,7 @@ The NC-CSF engine:
   note      = {arXiv:2608.19749}
 }
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
